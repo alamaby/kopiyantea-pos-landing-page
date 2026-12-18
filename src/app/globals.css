@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   KopiyanteaPOS Design Tokens (landing-page-design Part B — Dark First)
+   - Dark background neutrals strictly from B4:
+     #000000 · #181818 · #1F1F1F · #272727 · #313131 · #131209
+   - No background gradients anywhere.
+   - Brand accents derived from KopiyanteaPOS ADR-0013 (color-blind-safe):
+     Primary Teal #0F766E / #5EEAD4, Accent Orange #EA580C, Success Sky #0284C7
+   ========================================================================== */
+
+:root {
+  /* Dark surfaces (B4 strict palette) */
+  --surface-base: #000000;
+  --surface-warm: #131209;
+  --surface-raised: #181818;
+  --surface-elevated: #1f1f1f;
+  --surface-subtle: #272727;
+  --surface-border: #313131;
+
+  /* Text tokens */
+  --text-primary: #ffffff;
+  --text-secondary: #c4c4c4;
+  --text-muted: #9b9b9b;
+
+  /* Brand accents (flat solid, color-blind-safe) */
+  --brand-primary: #0f766e;
+  --brand-primary-hover: #115e59;
+  --brand-primary-light: #5eead4;
+  --brand-accent: #ea580c;
+  --brand-accent-light: #fdba74;
+  --brand-success: #0284c7;
+  --brand-success-light: #38bdf8;
+  --brand-danger: #dc2626;
+  --brand-danger-light: #f87171;
+
+  /* Motion (B7) */
+  --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+    font-family: var(--font-manrope), sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  /* B1: Never use italic fonts anywhere in the interface */
+  em,
+  i,
+  cite,
+  address {
+    font-style: normal;
+  }
+
+  /* B9: Accessible visible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--brand-primary-light);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   B1 Named Text Styles (Tailwind default type scale steps only)
+   ========================================================================== */
+
+@layer components {
+  /* Headings — Semibold (600), balanced wrapping */
+  .heading-1 {
+    font-size: 2.25rem; /* 36px mobile step (text-4xl) */
+    line-height: 2.5rem; /* 40px */
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .heading-1 {
+      font-size: 3.75rem; /* 60px (text-6xl) */
+      line-height: 1; /* 60px */
+    }
+  }
+
+  .heading-2 {
+    font-size: 1.875rem; /* 30px mobile step (text-3xl) */
+    line-height: 2.25rem; /* 36px */
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .heading-2 {
+      font-size: 3rem; /* 48px (text-5xl) */
+      line-height: 1; /* 48px */
+    }
+  }
+
+  .heading-3 {
+    font-size: 1.5rem; /* 24px mobile step (text-2xl) */
+    line-height: 2rem; /* 32px */
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .heading-3 {
+      font-size: 2.25rem; /* 36px (text-4xl) */
+      line-height: 2.5rem; /* 40px */
+    }
+  }
+
+  .heading-4 {
+    font-size: 1.875rem; /* 30px (text-3xl) */
+    line-height: 2.25rem; /* 36px */
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .heading-5 {
+    font-size: 1.5rem; /* 24px (text-2xl) */
+    line-height: 2rem; /* 32px */
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .heading-6 {
+    font-size: 1.25rem; /* 20px (text-xl) */
+    line-height: 1.75rem; /* 28px */
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* Titles — Medium (500) */
+  .title-1 {
+    font-size: 1.25rem; /* 20px (text-xl) */
+    line-height: 1.75rem; /* 28px */
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .title-2 {
+    font-size: 1.125rem; /* 18px (text-lg) */
+    line-height: 1.75rem; /* 28px */
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .title-3 {
+    font-size: 1rem; /* 16px (text-base) */
+    line-height: 1.5rem; /* 24px */
+    font-weight: 500;
+  }
+
+  .title-4 {
+    font-size: 0.875rem; /* 14px (text-sm) */
+    line-height: 1.25rem; /* 20px */
+    font-weight: 500;
+  }
+
+  .title-5 {
+    font-size: 0.75rem; /* 12px (text-xs) */
+    line-height: 1rem; /* 16px */
+    font-weight: 500;
+  }
+
+  /* Body — Pretty wrapping */
+  .body-1 {
+    font-size: 1rem; /* 16px */
+    line-height: 1.5rem; /* 24px */
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+
+  .body-2 {
+    font-size: 1rem; /* 16px */
+    line-height: 1.5rem; /* 24px */
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .body-3 {
+    font-size: 1rem; /* 16px */
+    line-height: 1.5rem; /* 24px */
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+
+  .body-4 {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.25rem; /* 20px */
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+
+  .body-5 {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.25rem; /* 20px */
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .body-6 {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.25rem; /* 20px */
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+
+  /* Buttons — Semibold (600) */
+  .button-lg {
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.75rem; /* 28px */
+    font-weight: 600;
+  }
+
+  .button-md {
+    font-size: 1rem; /* 16px */
+    line-height: 1.5rem; /* 24px */
+    font-weight: 600;
+  }
+
+  .button-sm {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.25rem; /* 20px */
+    font-weight: 600;
+  }
+
+  .button-xsm {
+    font-size: 0.75rem; /* 12px */
+    line-height: 1rem; /* 16px */
+    font-weight: 600;
+  }
+
+  /* Captions */
+  .caption-1 {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.25rem; /* 20px */
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  .caption-2 {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.25rem; /* 20px */
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+
+  .caption-3 {
+    font-size: 0.75rem; /* 12px */
+    line-height: 1rem; /* 16px */
+    font-weight: 600;
+  }
+
+  .caption-4 {
+    font-size: 0.75rem; /* 12px */
+    line-height: 1rem; /* 16px */
+    font-weight: 500;
+  }
+
+  .caption-5 {
+    font-size: 0.75rem; /* 12px */
+    line-height: 1rem; /* 16px */
+    font-weight: 400;
+  }
+
+  /* Numeric monospace helper (B1 Geist Mono for prices/quotas/code only) */
+  .font-numeric {
+    font-family: var(--font-geist-mono), monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* B5 Hero dark heading text gradient (the ONLY gradient permitted on site) */
+  .hero-heading-gradient {
+    background-image: linear-gradient(to right, #ffffff, #9b9b9b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* B2 Main button padding (8px vertical, 12px horizontal) + B7/B9 motion & states */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    border: 1px solid #14b8a6;
+    transition-property: background-color, border-color, transform, opacity;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-weighted);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--brand-primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: var(--surface-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--surface-border);
+    transition-property: background-color, border-color, transform, opacity;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-weighted);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--surface-subtle);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* B7 Scroll Reveal base transitions */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition-property: opacity, transform;
+    transition-duration: 700ms;
+    transition-timing-function: var(--ease-weighted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-hidden {
+      opacity: 0;
+      transform: none;
+    }
+
+    .reveal-visible {
+      opacity: 1;
+      transform: none;
+      transition-property: opacity;
+      transition-duration: 300ms;
+    }
+  }
+}
